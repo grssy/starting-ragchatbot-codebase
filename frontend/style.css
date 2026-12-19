@@ -245,6 +245,17 @@ header h1 {
     color: var(--text-secondary);
 }
 
+/* Source links open the lesson video; only the label is shown */
+.sources-content a {
+    color: #60a5fa; /* lighter than --primary-color for contrast on the dark background */
+    text-decoration: none;
+}
+
+.sources-content a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
 /* Markdown formatting styles */
 .message-content h1,
 .message-content h2,
@@ -609,7 +620,9 @@ details[open] .suggested-header::before {
     padding: 0.75rem 0;
 }
 
-.suggested-item {
+/* The New Chat button shares the look of the suggested-question cards */
+.suggested-item,
+.new-chat-button {
     padding: 0.75rem 1rem;
     background: var(--background);
     border: 1px solid var(--border-color);
@@ -622,12 +635,14 @@ details[open] .suggested-header::before {
     width: 100%;
 }
 
-.suggested-item:focus {
+.suggested-item:focus,
+.new-chat-button:focus {
     outline: none;
     box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
-.suggested-item:hover {
+.suggested-item:hover,
+.new-chat-button:hover {
     background: var(--surface-hover);
     border-color: var(--primary-color);
     color: var(--primary-color);
@@ -705,7 +720,8 @@ details[open] .suggested-header::before {
         font-size: 1.25rem;
     }
     
-    .suggested-item {
+    .suggested-item,
+    .new-chat-button {
         padding: 0.5rem 0.75rem;
         font-size: 0.8rem;
     }
