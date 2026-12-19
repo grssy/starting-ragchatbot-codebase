@@ -16,10 +16,44 @@ document.addEventListener('DOMContentLoaded', () => {
     totalCourses = document.getElementById('totalCourses');
     courseTitles = document.getElementById('courseTitles');
     
+    setupThemeToggle();
     setupEventListeners();
     createNewSession();
     loadCourseStats();
 });
+
+// Theme Toggle
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const toggle = document.getElementById('themeToggle');
+    if (toggle) {
+        const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('title', label);
+    }
+}
+
+function setupThemeToggle() {
+    const toggle = document.getElementById('themeToggle');
+    if (!toggle) return;
+
+    // Sync button label with the theme set by the inline script in <head>
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+
+    let transitionTimer;
+    toggle.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+
+        // Enable smooth color transitions only while switching
+        root.classList.add('theme-transition');
+        clearTimeout(transitionTimer);
+        transitionTimer = setTimeout(() => root.classList.remove('theme-transition'), 350);
+
+        applyTheme(next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+}
 
 // Event Listeners
 function setupEventListeners() {
